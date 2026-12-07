@@ -18,8 +18,8 @@ import { ROTATIONS, inverseFacelets, invertMoves, rotateFacelets, unrotateMoves 
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-/** Search nodes spent per variant per cube: 6 variants x 5,000,000 = 30M nodes a cube. */
-const NODES_PER_VARIANT = 5000000;
+/** Search nodes spent per variant per cube: 6 variants x 4,000,000 = 24M nodes a cube. */
+const NODES_PER_VARIANT = 4000000;
 
 initTables();
 for (const id of readdirSync(I).sort()) {

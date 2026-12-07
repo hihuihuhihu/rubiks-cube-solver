@@ -20,7 +20,7 @@ the kit) takes the **first** solution of at most 22 moves. This entry:
    A two-phase solution's length depends on both, so the variants genuinely
    differ — on the practice set the best variant beats the plain orientation
    on 7 of 10 cubes.
-3. Each variant gets a fixed budget of 5,000,000 search nodes
+3. Each variant gets a fixed budget of 4,000,000 search nodes
    (`NODES_PER_VARIANT` in `main.ts`); the search keeps looking for shorter
    solutions until the budget is spent, exactly as Cube Explorer does.
 
@@ -53,12 +53,13 @@ invert each power).
 | solver | mean length | score / 1,000,000 | wall (this machine) |
 | --- | --- | --- | --- |
 | house baseline, first ≤22 | 21.7 | 585,405 | ~1.9 s |
-| this entry, 6 variants × 5M nodes | **19.1** | **700,906** | ~19 s |
+| this entry, 6 variants × 4M nodes | **19.1** | **700,906** | ~16 s |
 | same, 6 variants × 10M nodes | 19.0 | 711,462 | ~35 s |
 
-The 5M-node budget is the shipped one: the 10M budget gains only ~10k
-points for twice the wall time, and the run must stay well inside the 60 s
-wall on a slower sandbox machine. Per-instance practice lengths:
+The 4M-node budget is the shipped one: it scores exactly the same as 5M
+on the practice set (700,906) in ~20% less wall time, and the 10M budget
+gains only ~10k points for twice the wall time. The run must stay well
+inside the 60 s wall on a slower sandbox machine. Per-instance practice lengths:
 19, 20, 20, 19, 19, 19, 20, 19, 20, 16 (pars 16, 14, 15, 14, 16, 14, 16,
 15, 15, 15). Score formula per instance: 200 + 800·min(1, par/moves)².
 
